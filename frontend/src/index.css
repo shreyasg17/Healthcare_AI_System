@@ -1,13 +1,228 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar {
+    width: 250px;
+    background-color: #071330;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.sidebar hr {
+    margin-bottom: 25px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 20px 0;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    color: #60A5FA;
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.content {
+    flex: 1;
+    padding: 40px;
+}
+
+.content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.content h2 {
+    margin: 25px 0;
+    font-size: 40px;
+}
+
+.content h3 {
+    font-size: 22px;
+}
+
+.content hr {
+    margin: 25px 0;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    min-width: 300px;
+    min-height: 220px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card h3 {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.card p {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* ===========================
+   CARD COLORS
+=========================== */
+
+.patients {
+    border-left: 6px solid blue;
+}
+
+.demand {
+    border-left: 6px solid red;
+}
+
+.beds {
+    border-left: 6px solid green;
+}
+
+.doctors {
+    border-left: 6px solid purple;
+}
+
+.medicine {
+    border-left: 6px solid orange;
+}
+
+/* ===========================
+   CHARTS
+=========================== */
+
+.chart-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button {
+    margin-top: 20px;
+    margin-right: 10px;
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563EB;
+    color: white;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1D4ED8;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+    margin-top: 50px;
+    color: gray;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1000px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .content h1 {
+        font-size: 32px;
+    }
+
+    .content h2 {
+        font-size: 28px;
+    }
+
+    .card {
+        min-width: 100%;
+    }
 }

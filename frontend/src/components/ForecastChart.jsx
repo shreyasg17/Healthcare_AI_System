@@ -4,8 +4,9 @@ import {
     LinearScale,
     PointElement,
     LineElement,
+    Title,
     Tooltip,
-    Legend
+    Legend,
 } from "chart.js";
 
 import { Line } from "react-chartjs-2";
@@ -15,6 +16,7 @@ ChartJS.register(
     LinearScale,
     PointElement,
     LineElement,
+    Title,
     Tooltip,
     Legend
 );
@@ -22,26 +24,43 @@ ChartJS.register(
 function ForecastChart() {
 
     const data = {
-        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        labels: [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun",
+        ],
         datasets: [
             {
                 label: "Forecasted Patients",
                 data: [520, 532, 540, 545, 550, 560, 565],
                 borderColor: "#2563eb",
-                tension: 0.4
-            }
-        ]
+                backgroundColor: "rgba(37, 99, 235, 0.2)",
+                tension: 0.4,
+            },
+        ],
+    };
+
+    const options = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            title: {
+                display: true,
+                text: "Weekly Patient Demand Forecast",
+            },
+            legend: {
+                position: "top",
+            },
+        },
     };
 
     return (
-        <div style={{ height: "300px" }}>
-            <Line
-                data={data}
-                options={{
-                    responsive: true,
-                    maintainAspectRatio: false
-                }}
-            />
+        <div style={{ height: "350px" }}>
+            <Line data={data} options={options} />
         </div>
     );
 }

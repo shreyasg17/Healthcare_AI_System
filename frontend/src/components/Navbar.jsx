@@ -1,9 +1,5 @@
 function Navbar() {
-    return (
-        <div>
-            <h2>Healthcare Dashboard</h2>
-        </div>
-    );
+    return null;
 }
 
 export default Navbar;

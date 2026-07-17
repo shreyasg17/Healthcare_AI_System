@@ -1,7 +1,7 @@
 function Alerts() {
     return (
         <>
-            <h3>Alerts</h3>
+            <h2>Current Alerts</h2>
 
             <p>⚠ High Demand Predicted</p>
             <p>⚠ ICU Capacity Running Low</p>

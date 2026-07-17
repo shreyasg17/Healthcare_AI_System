@@ -1,14 +1,12 @@
 function AIInsights() {
     return (
         <>
-            <h3>AI Insights</h3>
+            <h2>AI Insights</h2>
 
-            <ul>
-                <li>High demand predicted this weekend.</li>
-                <li>Increase ICU capacity.</li>
-                <li>Allocate additional doctors.</li>
-                <li>Restock medicines.</li>
-            </ul>
+            <p>• High demand predicted this weekend.</p>
+            <p>• Increase ICU capacity.</p>
+            <p>• Allocate additional doctors.</p>
+            <p>• Restock medicines.</p>
         </>
     );
 }

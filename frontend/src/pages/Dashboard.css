@@ -1,112 +1,56 @@
-.container {
-    display: flex;
-    min-height: 100vh;
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#F5F5F5;
 }
 
-.sidebar {
-    width: 250px;
-    background: #111827;
-    color: white;
-    padding: 20px;
-    position: fixed;
-    height: 100vh;
+.container{
+    display:flex;
 }
 
-.content {
-    margin-left: 270px;
-    width: calc(100% - 270px);
-    padding: 30px;
-    background: #f5f7fa;
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:#0F172A;
+    color:white;
+    padding:20px;
 }
 
-.sidebar ul {
-    list-style: none;
-    padding: 0;
+.sidebar ul{
+    list-style:none;
+    padding:0;
 }
 
-.sidebar li {
-    padding: 15px;
-    margin-top: 10px;
-    border-radius: 10px;
+.sidebar li{
+    margin:20px 0;
 }
 
-.sidebar li:hover {
-    background: #374151;
+.sidebar a{
+    color:white;
+    text-decoration:none;
 }
 
-.cards,
-.forecast-cards {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 20px;
+.content{
+    flex:1;
+    padding:30px;
 }
 
-.card {
-    width: 220px;
-    padding: 20px;
-    border-radius: 10px;
-    background: white;
-    box-shadow: 0px 0px 10px lightgray;
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-.chart-card {
-    width: 95%;
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px lightgray;
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+    min-width:220px;
+    margin-top:20px;
 }
 
-.bottom-section {
-    display: flex;
-    gap: 20px;
-}
-
-.bottom-card {
-    flex: 1;
-    min-height: 220px;
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px lightgray;
-}
-
-.patients {
-    border-left: 6px solid blue;
-}
-
-.demand {
-    border-left: 6px solid red;
-}
-
-.beds {
-    border-left: 6px solid green;
-}
-
-.doctors {
-    border-left: 6px solid purple;
-}
-
-.medicine {
-    border-left: 6px solid orange;
-}
-
-footer {
-    text-align: center;
-    color: gray;
-    margin-top: 30px;
-}
-html {
-    scroll-behavior: smooth;
-}
-
-.sidebar a {
-    color: white;
-    text-decoration: none;
-    display: block;
-}
-
-.sidebar li:hover {
-    background-color: #374151;
+button{
+    margin-right:10px;
+    padding:10px 20px;
 }
