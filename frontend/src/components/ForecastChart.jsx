@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -6,7 +8,7 @@ import {
     LineElement,
     Title,
     Tooltip,
-    Legend,
+    Legend
 } from "chart.js";
 
 import { Line } from "react-chartjs-2";
@@ -23,44 +25,93 @@ ChartJS.register(
 
 function ForecastChart() {
 
-    const data = {
-        labels: [
-            "Mon",
-            "Tue",
-            "Wed",
-            "Thu",
-            "Fri",
-            "Sat",
-            "Sun",
-        ],
+    const [forecast, setForecast] = useState({
+        days: [],
+        values: []
+    });
+
+    useEffect(() => {
+
+        fetch("http://127.0.0.1:8000/forecast")
+            .then((res) => res.json())
+            .then((data) => {
+
+                setForecast({
+                    days: data.days || [],
+                    values: data.values || []
+                });
+
+            })
+            .catch((err) => console.log(err));
+
+    }, []);
+
+    const chartData = {
+
+        labels: forecast.days,
+
         datasets: [
             {
                 label: "Forecasted Patients",
-                data: [520, 532, 540, 545, 550, 560, 565],
+
+                data: forecast.values,
+
                 borderColor: "#2563eb",
-                backgroundColor: "rgba(37, 99, 235, 0.2)",
+
+                backgroundColor:
+                    "rgba(37,99,235,0.2)",
+
                 tension: 0.4,
-            },
-        ],
+
+                borderWidth: 3,
+
+                fill: true
+            }
+        ]
     };
 
     const options = {
+
         responsive: true,
+
         maintainAspectRatio: false,
+
         plugins: {
-            title: {
-                display: true,
-                text: "Weekly Patient Demand Forecast",
-            },
+
             legend: {
-                position: "top",
-            },
-        },
+                position: "top"
+            }
+        }
     };
 
     return (
-        <div style={{ height: "350px" }}>
-            <Line data={data} options={options} />
+        <div
+            style={{
+                width: "100%",
+                maxWidth: "850px",
+                height: "300px",
+                margin: "0 auto"
+            }}
+        >
+            {
+                forecast.days.length === 0 ?
+
+                    (
+                        <p>
+                            No forecast available.
+                            Please upload dataset.
+                        </p>
+                    )
+
+                    :
+
+                    (
+                        <Line
+                            data={chartData}
+                            options={options}
+                        />
+                    )
+            }
         </div>
     );
 }

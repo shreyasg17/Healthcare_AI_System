@@ -1,43 +1,106 @@
 import React from "react";
 import Sidebar from "../components/Sidebar";
-import "../index.css";
 
 function About() {
+
     return (
+
         <div className="container">
+
             <div className="sidebar">
+
                 <Sidebar />
+
             </div>
 
             <div className="content">
-                <h1>About Project</h1>
 
-                <div className="card">
+                <h1>
+                    About Project
+                </h1>
+
+                <div className="about-card">
+
                     <h2>
-                        AI-Based Healthcare Resource Demand
-                        Forecasting & Optimization System
+                        Healthcare AI System
                     </h2>
-
-                    <p>Developed By: Shreyas G</p>
-                    <p>Department: Information Science & Engineering</p>
 
                     <br />
 
-                    <h3>Technologies Used</h3>
+                    <p>
+
+                        This project is an
+                        AI-Based Healthcare
+                        Resource Demand
+                        Forecasting &
+                        Optimization System.
+
+                    </p>
+
+                    <p>
+
+                        The system predicts
+                        healthcare demand and
+                        optimizes resources
+                        such as beds, doctors,
+                        and medicines using
+                        Machine Learning.
+
+                    </p>
+
+                    <p>
+
+                        Future patient demand
+                        is forecasted using
+                        Time Series Forecasting
+                        techniques.
+
+                    </p>
+
+                    <p>
+
+                        Technologies Used:
+
+                    </p>
 
                     <ul>
-                        <li>React</li>
+
+                        <li>React JS</li>
+
                         <li>FastAPI</li>
-                        <li>Random Forest</li>
-                        <li>XGBoost</li>
+
+                        <li>Python</li>
+
+                        <li>Machine Learning</li>
+
                         <li>Prophet</li>
+
+                        <li>Chart.js</li>
+
+                        <li>Pandas</li>
+
                     </ul>
 
                     <br />
 
-                    
+                    <p>
+
+                        Developed By:
+                        Shreyas G , venkaetsh G , Prapul G p , Mahesh G
+
+                    </p>
+
+                    <p>
+
+                        Information Science &
+                        Engineering
+
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
     );
 }

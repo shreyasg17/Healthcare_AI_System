@@ -1,9 +1,23 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import ForecastChart from "../components/ForecastChart";
-import "../index.css";
 
 function Forecasting() {
+    const [forecast, setForecast] = useState({
+        tomorrow: null,
+        week: null,
+        month: null
+    });
+
+    useEffect(() => {
+        fetch("http://127.0.0.1:8000/forecast")
+            .then((res) => res.json())
+            .then((data) => {
+                setForecast(data);
+            })
+            .catch((err) => console.log(err));
+    }, []);
+
     return (
         <div className="container">
             <div className="sidebar">
@@ -13,25 +27,42 @@ function Forecasting() {
             <div className="content">
                 <h1>Demand Forecasting</h1>
 
+                {/* Chart */}
+
                 <div className="chart-card">
+                    <h2>Weekly Forecast</h2>
+
                     <ForecastChart />
                 </div>
 
-                <div className="cards">
-                    <div className="card">
+                {/* Forecast Cards */}
+
+                <div className="forecast-cards">
+
+                    <div className="forecast-card">
                         <h3>Tomorrow</h3>
-                        <p>532</p>
+
+                        <p>
+                            {forecast.tomorrow || "-"}
+                        </p>
                     </div>
 
-                    <div className="card">
+                    <div className="forecast-card">
                         <h3>Next Week</h3>
-                        <p>545</p>
+
+                        <p>
+                            {forecast.week || "-"}
+                        </p>
                     </div>
 
-                    <div className="card">
+                    <div className="forecast-card">
                         <h3>Next Month</h3>
-                        <p>560</p>
+
+                        <p>
+                            {forecast.month || "-"}
+                        </p>
                     </div>
+
                 </div>
             </div>
         </div>
