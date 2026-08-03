@@ -35,3 +35,19 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# React
+node_modules/
+
+# Generated reports
+Healthcare_AI_Report.csv
+Healthcare_AI_Report.pdf
+report.pdf
